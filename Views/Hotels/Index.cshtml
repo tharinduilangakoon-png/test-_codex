@@ -1,0 +1,44 @@
+@model HotelBookingApp.ViewModels.HotelsPageViewModel
+
+<h1>Hotel Booking CRUD</h1>
+
+<div class="stats">
+    <span>Total Hotels: <strong>@Model.Stats.TotalHotels</strong></span>
+    <span>Avg Price: <strong>$@Model.Stats.AveragePrice</strong></span>
+    <span>Rooms: <strong>@Model.Stats.TotalAvailableRooms</strong></span>
+</div>
+
+<form asp-action="Index" method="get" class="card">
+    <label>Filter by city</label>
+    <input name="city" value="@Model.CityFilter" />
+    <button type="submit">Search</button>
+</form>
+
+<form asp-action="Create" method="post" class="card grid">
+    @Html.AntiForgeryToken()
+    <h2>Add Hotel</h2>
+    <input name="Name" placeholder="Name" required />
+    <input name="City" placeholder="City" required />
+    <input name="StarRating" type="number" min="1" max="5" value="3" required />
+    <input name="PricePerNight" type="number" step="0.01" min="1" value="100" required />
+    <input name="AvailableRooms" type="number" min="1" value="10" required />
+    <button type="submit">Create</button>
+</form>
+
+<section>
+    <h2>Current Hotels</h2>
+    @foreach (var hotel in Model.Hotels)
+    {
+        <form asp-action="Edit" method="post" class="card grid inline-edit">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="Id" value="@hotel.Id" />
+            <input name="Name" value="@hotel.Name" required />
+            <input name="City" value="@hotel.City" required />
+            <input name="StarRating" type="number" min="1" max="5" value="@hotel.StarRating" required />
+            <input name="PricePerNight" type="number" step="0.01" min="1" value="@hotel.PricePerNight" required />
+            <input name="AvailableRooms" type="number" min="1" value="@hotel.AvailableRooms" required />
+            <button type="submit">Update</button>
+            <button formaction="/Hotels/Delete" formmethod="post" name="id" value="@hotel.Id" class="danger">Delete</button>
+        </form>
+    }
+</section>
